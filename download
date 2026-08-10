@@ -1,0 +1,1823 @@
+{
+  "version": 3,
+  "vendors": [
+    {
+      "name": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "칼마디&초임계 비타민 K2",
+          "default_unit_price": 12562
+        },
+        {
+          "name": "비타민D 2000IU 미니",
+          "default_unit_price": 7837
+        },
+        {
+          "name": "비타민D 5000IU 미니",
+          "default_unit_price": 9404
+        },
+        {
+          "name": "하이퍼셀 코엔자임Q10 맥스 (2개)",
+          "default_unit_price": 16529
+        },
+        {
+          "name": "루테인지아잔틴 아스타잔틴 레티놀A",
+          "default_unit_price": 9917
+        },
+        {
+          "name": "하이퍼셀 식물성 멜라토닌 함유 멜라맥스",
+          "default_unit_price": 11364
+        }
+      ]
+    },
+    {
+      "name": "(주)트래디스바이오",
+      "chat_name": "앨리스랩",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "앨리스랩 마그네슘 350",
+          "default_unit_price": 6270
+        },
+        {
+          "name": "하이퍼셀리포좀글루타치온",
+          "default_unit_price": 19481
+        }
+      ]
+    },
+    {
+      "name": "BT 바이오 테라",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "HEB",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "고려",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "글로우웰",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "닥터디퍼런트",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "닥터키라",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "담톤",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "더마42",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "동국",
+      "chat_name": "강남 동국",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "센시아",
+          "default_unit_price": null
+        },
+        {
+          "name": "마데카솔겔",
+          "default_unit_price": null
+        },
+        {
+          "name": "마데카밴드",
+          "default_unit_price": null
+        },
+        {
+          "name": "마데카솔 분말",
+          "default_unit_price": null
+        },
+        {
+          "name": "오라페인 겔",
+          "default_unit_price": null
+        },
+        {
+          "name": "메모레인",
+          "default_unit_price": null
+        },
+        {
+          "name": "다제스 30정",
+          "default_unit_price": 4600
+        },
+        {
+          "name": "테카플러스포뮬러 멜라터치크림 30ml",
+          "default_unit_price": null
+        },
+        {
+          "name": "오라센업액 15ml*10",
+          "default_unit_price": null
+        },
+        {
+          "name": "테카플러스포뮬러 멜라터치크림 30ML",
+          "default_unit_price": 25000
+        },
+        {
+          "name": "테카플러스포뮬러 컴포트 선크림 50ml",
+          "default_unit_price": 10800
+        },
+        {
+          "name": "테카플러스 포뮬러 페이셜 리페어 크림 50ml",
+          "default_unit_price": 15000
+        },
+        {
+          "name": "테카플러스 포뮬러 핸드우레아 크림 50ml",
+          "default_unit_price": 9000
+        },
+        {
+          "name": "테카플러스 포뮬러 피디알엔 농축 앰플 30ml",
+          "default_unit_price": 25000
+        }
+      ]
+    },
+    {
+      "name": "동국제약(주)",
+      "chat_name": "강남동국",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "오라센업 액 15ML*10",
+          "default_unit_price": 4500
+        },
+        {
+          "name": "마데카솔겔 20g",
+          "default_unit_price": 10000
+        },
+        {
+          "name": "마데카 습윤밴드 소형(6매)",
+          "default_unit_price": 3500
+        },
+        {
+          "name": "마데카 습윤밴드 중형(5매)",
+          "default_unit_price": 3500
+        },
+        {
+          "name": "마데카 습윤밴드 대형(4매)",
+          "default_unit_price": 3500
+        },
+        {
+          "name": "마데카 습윤밴드 스팟(69매)",
+          "default_unit_price": 3500
+        },
+        {
+          "name": "마데카밴드 트러블케어(84매)",
+          "default_unit_price": 4200
+        },
+        {
+          "name": "마데카솔 분말 30G",
+          "default_unit_price": 13000
+        },
+        {
+          "name": "오라페인큐겔 15G",
+          "default_unit_price": 3000
+        },
+        {
+          "name": "메모레인  60C",
+          "default_unit_price": 15000
+        }
+      ]
+    },
+    {
+      "name": "디알에스",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "리쥬란",
+      "chat_name": null,
+      "payment_memo": "윰컴퍼니",
+      "products": []
+    },
+    {
+      "name": "리쥬비",
+      "chat_name": null,
+      "payment_memo": "한가람약품",
+      "products": [
+        {
+          "name": "리쥬비엔젤리",
+          "default_unit_price": null
+        }
+      ]
+    },
+    {
+      "name": "리쥬치올",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "리쥬피디",
+      "chat_name": "리쥬피디",
+      "payment_memo": "2026-08-06 카톡 기록: 리쥬피디 30g 50개 + 멜라나이트 50개, 총 2,150,000원. 제품별 단가/계좌는 확인 필요.",
+      "bank_name": null,
+      "account_number": null,
+      "account_holder": null,
+      "products": [
+        {
+          "name": "리쥬피디 30g",
+          "default_unit_price": null
+        },
+        {
+          "name": "멜라나이트",
+          "default_unit_price": null
+        }
+      ]
+    },
+    {
+      "name": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스뮤지엄",
+      "payment_memo": "와우바이오텍 · 2026년 8월 카톡 기록 확인",
+      "products": [
+        {
+          "name": "바이탈크림",
+          "default_unit_price": 19500
+        },
+        {
+          "name": "맨즈플러스",
+          "default_unit_price": 19746
+        },
+        {
+          "name": "우먼올인원팩",
+          "default_unit_price": 19746
+        },
+        {
+          "name": "맨올인원팩",
+          "default_unit_price": 19746
+        },
+        {
+          "name": "글로우핏세트",
+          "default_unit_price": 39246
+        },
+        {
+          "name": "우먼플러스",
+          "default_unit_price": null
+        },
+        {
+          "name": "글로우핏",
+          "default_unit_price": 19746
+        }
+      ],
+      "bank_name": "신한",
+      "account_number": "140-015-239851",
+      "account_holder": "와우바이오텍"
+    },
+    {
+      "name": "리포데이(뉴칸)",
+      "chat_name": null,
+      "payment_memo": "와우바이오텍",
+      "products": [
+        {
+          "name": "뉴칸",
+          "default_unit_price": null
+        }
+      ],
+      "bank_name": "국민",
+      "account_number": "389801-01-224121",
+      "account_holder": "와우바이오텍"
+    },
+    {
+      "name": "미향",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "바이로담",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "비브랩",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "센텔리안24",
+      "chat_name": null,
+      "payment_memo": "센텔리안24",
+      "products": []
+    },
+    {
+      "name": "시오레",
+      "chat_name": "시오레 강남",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "데일리 릴리프 카밍 수딩 젤",
+          "default_unit_price": 15050
+        },
+        {
+          "name": "NMN 인텐시브 세럼",
+          "default_unit_price": 18920
+        },
+        {
+          "name": "NMN 프레쉬 버블 토너",
+          "default_unit_price": 16340
+        },
+        {
+          "name": "NMN 하이드로 캡슐 클린징 밀크",
+          "default_unit_price": 16340
+        },
+        {
+          "name": "NMN 딥 글로우 리치 크림",
+          "default_unit_price": 18920
+        },
+        {
+          "name": "NMN 하이드레이팅 수딩 크림",
+          "default_unit_price": 13760
+        },
+        {
+          "name": "데일리 릴리프 에센스 토너",
+          "default_unit_price": 16770
+        },
+        {
+          "name": "데일리 릴리프 리페어 앰플",
+          "default_unit_price": 15050
+        },
+        {
+          "name": "데일리 릴리프 컴포트 크림",
+          "default_unit_price": 16770
+        },
+        {
+          "name": "PDRN 200 어드밴스드",
+          "default_unit_price": 13600
+        }
+      ]
+    },
+    {
+      "name": "신신",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "세나트리플",
+          "default_unit_price": null
+        },
+        {
+          "name": "갈근탕",
+          "default_unit_price": null
+        },
+        {
+          "name": "플루넥",
+          "default_unit_price": null
+        },
+        {
+          "name": "쿨링시트플러스",
+          "default_unit_price": null
+        },
+        {
+          "name": "디클로맥스",
+          "default_unit_price": null
+        },
+        {
+          "name": "모스세이프",
+          "default_unit_price": null
+        },
+        {
+          "name": "물린디 플라스타",
+          "default_unit_price": null
+        },
+        {
+          "name": "타세놀",
+          "default_unit_price": null
+        },
+        {
+          "name": "노스엣",
+          "default_unit_price": null
+        },
+        {
+          "name": "신신파스",
+          "default_unit_price": null
+        }
+      ]
+    },
+    {
+      "name": "신신제약",
+      "chat_name": "앨리스랩",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "신신플루넥연조엑스 5포",
+          "default_unit_price": 2000
+        },
+        {
+          "name": "쿨링시트플러스 10매",
+          "default_unit_price": 4500
+        },
+        {
+          "name": "식물성 오메가3 &징코 60C*2",
+          "default_unit_price": 33000
+        },
+        {
+          "name": "디클로맥스 플라스타 6매",
+          "default_unit_price": 2000
+        },
+        {
+          "name": "디클로맥스겔 80g",
+          "default_unit_price": 5000
+        },
+        {
+          "name": "모스세이프 가드액 60ml",
+          "default_unit_price": 4100
+        },
+        {
+          "name": "물린디 플라스타 42매",
+          "default_unit_price": 2500
+        },
+        {
+          "name": "타세놀 500mg 10정",
+          "default_unit_price": 800
+        },
+        {
+          "name": "노스엣액 30ml",
+          "default_unit_price": 4450
+        },
+        {
+          "name": "노스엣센스액 30ml",
+          "default_unit_price": 4450
+        },
+        {
+          "name": "신신파스 (소형42매)",
+          "default_unit_price": 5000
+        },
+        {
+          "name": "신신파스 (덕용 30매)",
+          "default_unit_price": 8500
+        },
+        {
+          "name": "물린디미니액 19g",
+          "default_unit_price": 2450
+        }
+      ]
+    },
+    {
+      "name": "알리코제약",
+      "chat_name": "강남동국",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "30포 위민업 시네트롤",
+          "default_unit_price": 17550
+        },
+        {
+          "name": "헤라클레스 마그포뮬러",
+          "default_unit_price": 10000
+        }
+      ]
+    },
+    {
+      "name": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "비타민D 2000",
+          "default_unit_price": null
+        },
+        {
+          "name": "비타민D 5000",
+          "default_unit_price": null
+        },
+        {
+          "name": "마그네슘 350& 비타민B",
+          "default_unit_price": 7273
+        },
+        {
+          "name": "칼마디 & 초임계 비타민K2",
+          "default_unit_price": null
+        },
+        {
+          "name": "하이퍼셀 코엔자임Q10맥스",
+          "default_unit_price": null
+        },
+        {
+          "name": "하이퍼셀 리포좀 글루타치온C",
+          "default_unit_price": null
+        },
+        {
+          "name": "하이퍼셀 대마종자유 맥스",
+          "default_unit_price": 9091
+        },
+        {
+          "name": "하이퍼셀 리포좀 글루타치온 C",
+          "default_unit_price": 22728
+        },
+        {
+          "name": "칼마디&초임계 비타민 K2",
+          "default_unit_price": 13819
+        },
+        {
+          "name": "관절연골엔 콘드로이친 뮤코다당단백 1500+K2",
+          "default_unit_price": 13819
+        },
+        {
+          "name": "하이퍼셀 식물성 멜라토닌 함유 멜라맥스",
+          "default_unit_price": 13182
+        },
+        {
+          "name": "하이퍼셀 코엔자임Q10 맥스",
+          "default_unit_price": 18182
+        },
+        {
+          "name": "루테인 지아잔틴 아스타잔틴 레티놀A",
+          "default_unit_price": 10910
+        },
+        {
+          "name": "비타민D 2000IU 미니",
+          "default_unit_price": 9091
+        },
+        {
+          "name": "비타민D 5000IU 미니",
+          "default_unit_price": 10910
+        },
+        {
+          "name": "여성을 위한 유산균 이너 프로바이오틱스",
+          "default_unit_price": 20455
+        }
+      ]
+    },
+    {
+      "name": "엑소프록실",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "온누리(글루콤)",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "윰컴퍼니",
+      "chat_name": "종각 웰리스뮤지엄 윰컴퍼니",
+      "payment_memo": "2026년 8월 카톡 기록에서 우리은행 계좌 확인",
+      "bank_name": "우리",
+      "account_number": "1005-603-934829",
+      "account_holder": null,
+      "products": [
+        {
+          "name": "셀리맥스 더 비타 에이 레티날 샷 타이트닝 부스터 15ml",
+          "default_unit_price": 12300
+        },
+        {
+          "name": "리쥬란 겔 마스크",
+          "default_unit_price": null
+        }
+      ]
+    },
+    {
+      "name": "이나벨로",
+      "chat_name": "이너수?",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "쿠프 페미닌 케어 버블 앤 퓨어 약산성 여성청결제",
+          "default_unit_price": 7645
+        },
+        {
+          "name": "쿠프 밤부 면생리대 중형",
+          "default_unit_price": 10945
+        },
+        {
+          "name": "쿠프 밤부 면생리대 소형",
+          "default_unit_price": 7095
+        },
+        {
+          "name": "쿠프 생리팬티 밤부힙허거",
+          "default_unit_price": 22550
+        },
+        {
+          "name": "쿠프 위생팬티 울트라보이쇼츠",
+          "default_unit_price": 28600
+        },
+        {
+          "name": "쿠프 위생팬티 보이쇼츠",
+          "default_unit_price": 23100
+        },
+        {
+          "name": "쿠프 위생팬티 힙허거",
+          "default_unit_price": 20900
+        },
+        {
+          "name": "쿠프 위생팬티 비키니",
+          "default_unit_price": 19250
+        },
+        {
+          "name": "글리우웰 리포좀 슬리무드",
+          "default_unit_price": 18425
+        },
+        {
+          "name": "글로우웰 글러우밸런씨",
+          "default_unit_price": 26675
+        },
+        {
+          "name": "위민업 시네트롤티 14포",
+          "default_unit_price": 11250
+        },
+        {
+          "name": "위민업 시네트롤티 30포",
+          "default_unit_price": 17550
+        },
+        {
+          "name": "이나벨로 트라코엄 앰플 세트",
+          "default_unit_price": 28710
+        }
+      ]
+    },
+    {
+      "name": "인유어하트",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "제일",
+      "chat_name": "강남제일",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "투엑스비",
+          "default_unit_price": null
+        },
+        {
+          "name": "레드리버",
+          "default_unit_price": null
+        },
+        {
+          "name": "레이디원",
+          "default_unit_price": null
+        },
+        {
+          "name": "락티브 식물성",
+          "default_unit_price": null
+        },
+        {
+          "name": "알지싹 로라",
+          "default_unit_price": null
+        },
+        {
+          "name": "알지싹 세티",
+          "default_unit_price": null
+        },
+        {
+          "name": "눈에 좋은 루테인",
+          "default_unit_price": null
+        },
+        {
+          "name": "듀얼싹 플러스",
+          "default_unit_price": null
+        },
+        {
+          "name": "까스명수",
+          "default_unit_price": null
+        },
+        {
+          "name": "진녹골드",
+          "default_unit_price": null
+        }
+      ]
+    },
+    {
+      "name": "조아",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "태극",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "닥터그루트",
+          "default_unit_price": null
+        }
+      ]
+    },
+    {
+      "name": "태극제약주식회사",
+      "chat_name": "강남 태극",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "그루트겔 펜타입",
+          "default_unit_price": 18700
+        },
+        {
+          "name": "티지피파모티딘정",
+          "default_unit_price": 763
+        },
+        {
+          "name": "5% 미녹시딜 바이그루트",
+          "default_unit_price": 30000
+        },
+        {
+          "name": "3% 미녹시딜 바이그루트",
+          "default_unit_price": 30000
+        },
+        {
+          "name": "도미나크림 2% 라이트",
+          "default_unit_price": 11000
+        },
+        {
+          "name": "요신 20정",
+          "default_unit_price": 1512
+        },
+        {
+          "name": "스키니베리아크림 100G",
+          "default_unit_price": 6600
+        },
+        {
+          "name": "도미나크림 4% 50G",
+          "default_unit_price": 35990
+        },
+        {
+          "name": "메카인정",
+          "default_unit_price": 654
+        },
+        {
+          "name": "도미나크림 4% 60G",
+          "default_unit_price": 37884
+        },
+        {
+          "name": "파티마겔 2.5% 30G",
+          "default_unit_price": 3960
+        },
+        {
+          "name": "지스톤크림",
+          "default_unit_price": 1548
+        },
+        {
+          "name": "이클린탁스페이스트13",
+          "default_unit_price": 5500
+        },
+        {
+          "name": "엘린플러스크림",
+          "default_unit_price": 1548
+        },
+        {
+          "name": "태극 우레아 연고 250MG",
+          "default_unit_price": 2723
+        },
+        {
+          "name": "태극 아시클로버",
+          "default_unit_price": 1525
+        },
+        {
+          "name": "네오시덤",
+          "default_unit_price": 1760
+        },
+        {
+          "name": "노비프록스",
+          "default_unit_price": 5445
+        },
+        {
+          "name": "박트리안",
+          "default_unit_price": 1782
+        },
+        {
+          "name": "엘린 플러스",
+          "default_unit_price": 1548
+        },
+        {
+          "name": "제이부틴 더블정",
+          "default_unit_price": 1100
+        },
+        {
+          "name": "알스라인정",
+          "default_unit_price": null
+        },
+        {
+          "name": "포박신 캡슐 10C",
+          "default_unit_price": 832
+        },
+        {
+          "name": "이벤칠액 5ML",
+          "default_unit_price": 2970
+        },
+        {
+          "name": "센테라솔겔 20G",
+          "default_unit_price": 5500
+        },
+        {
+          "name": "샤젠 캡슐 200MG 10C",
+          "default_unit_price": 1188
+        }
+      ]
+    },
+    {
+      "name": "파마리서치",
+      "chat_name": "리안 리쥬비(직거래)",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "리안",
+          "default_unit_price": null
+        },
+        {
+          "name": "리쥬비에스 12ML",
+          "default_unit_price": null
+        },
+        {
+          "name": "리쥬비MD크림",
+          "default_unit_price": 19800
+        },
+        {
+          "name": "리쥬란 턴오버 앰플",
+          "default_unit_price": 25200
+        },
+        {
+          "name": "리안 0.5ML*30관",
+          "default_unit_price": 7920
+        },
+        {
+          "name": "리쥬비에스 12ml",
+          "default_unit_price": 19800
+        }
+      ]
+    },
+    {
+      "name": "하랑원",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "한가람약품",
+      "chat_name": "한가람(지피덤등)",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "리쥬비엔 젤리 (14포)",
+          "default_unit_price": 14300
+        }
+      ]
+    },
+    {
+      "name": "한림",
+      "chat_name": "한림제약",
+      "payment_memo": null,
+      "products": [
+        {
+          "name": "포비돈점안액",
+          "default_unit_price": null
+        },
+        {
+          "name": "맥스클리어",
+          "default_unit_price": null
+        },
+        {
+          "name": "한림포비돈 점안액 10ml",
+          "default_unit_price": 1287
+        },
+        {
+          "name": "맥스클리어 점안액(0.5ml)",
+          "default_unit_price": 2970
+        }
+      ]
+    },
+    {
+      "name": "헤라클레스",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    },
+    {
+      "name": "헤브블루",
+      "chat_name": null,
+      "payment_memo": null,
+      "products": []
+    }
+  ],
+  "legacy_orders": [
+    {
+      "source_row": 52,
+      "order_date": "2026-06-22",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "하이퍼셀 대마종자유 맥스",
+      "unit_price": 9091,
+      "ordered_qty": 11,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 53,
+      "order_date": "2026-07-01",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "하이퍼셀 리포좀 글루타치온 C",
+      "unit_price": 22728,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 54,
+      "order_date": "2026-07-02",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "칼마디&초임계 비타민 K2",
+      "unit_price": 13819,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 55,
+      "order_date": "2026-07-01",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "관절연골엔 콘드로이친 뮤코다당단백 1500+K2",
+      "unit_price": 13819,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 56,
+      "order_date": "2026-07-01",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "하이퍼셀 식물성 멜라토닌 함유 멜라맥스",
+      "unit_price": 13182,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 57,
+      "order_date": "2026-07-01",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "마그네슘 350& 비타민B",
+      "unit_price": 7273,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 58,
+      "order_date": "2026-07-01",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "하이퍼셀 코엔자임Q10 맥스",
+      "unit_price": 18182,
+      "ordered_qty": 11,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 59,
+      "order_date": "2026-07-01",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "루테인 지아잔틴 아스타잔틴 레티놀A",
+      "unit_price": 10910,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 60,
+      "order_date": "2026-07-10",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "비타민D 2000IU 미니",
+      "unit_price": 9091,
+      "ordered_qty": 22,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 61,
+      "order_date": "2026-07-10",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "비타민D 5000IU 미니",
+      "unit_price": 10910,
+      "ordered_qty": 44,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 62,
+      "order_date": "2026-07-13",
+      "vendor": "앨리스랩",
+      "chat_name": "강남 앨리스랩",
+      "product": "여성을 위한 유산균 이너 프로바이오틱스",
+      "unit_price": 20455,
+      "ordered_qty": 11,
+      "received_qty": 0,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 70,
+      "order_date": "2026-07-29",
+      "vendor": "파마리서치",
+      "chat_name": "리안 리쥬비(직거래)",
+      "product": "리안 0.5ML*30관",
+      "unit_price": 7920,
+      "ordered_qty": 50,
+      "received_qty": 50,
+      "received_date": "2026-07-29",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 71,
+      "order_date": "2026-07-29",
+      "vendor": "파마리서치",
+      "chat_name": "리안 리쥬비(직거래)",
+      "product": "리쥬비에스 12ml",
+      "unit_price": 19800,
+      "ordered_qty": 40,
+      "received_qty": 40,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 72,
+      "order_date": "2026-07-29",
+      "vendor": "파마리서치",
+      "chat_name": "리안 리쥬비(직거래)",
+      "product": "리쥬비MD크림",
+      "unit_price": 19800,
+      "ordered_qty": 30,
+      "received_qty": 30,
+      "received_date": "2026-07-29",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 73,
+      "order_date": "2026-07-29",
+      "vendor": "파마리서치",
+      "chat_name": "리안 리쥬비(직거래)",
+      "product": "리쥬란 턴오버 앰플",
+      "unit_price": 25200,
+      "ordered_qty": 30,
+      "received_qty": 30,
+      "received_date": "2026-07-29",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 74,
+      "order_date": "2026-07-29",
+      "vendor": "한가람약품",
+      "chat_name": "한가람(지피덤등)",
+      "product": "리쥬비엔 젤리 (14포)",
+      "unit_price": 14300,
+      "ordered_qty": 40,
+      "received_qty": 40,
+      "received_date": "2026-07-30",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 75,
+      "order_date": "2026-07-29",
+      "vendor": "동국",
+      "chat_name": "강남동국",
+      "product": "테카플러스포뮬러 멜라터치크림 30ML",
+      "unit_price": 25000,
+      "ordered_qty": 10,
+      "received_qty": 10,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 76,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "오라센업 액 15ML*10",
+      "unit_price": 4500,
+      "ordered_qty": 30,
+      "received_qty": 30,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 77,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카솔겔 20g",
+      "unit_price": 10000,
+      "ordered_qty": 50,
+      "received_qty": 50,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 78,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카 습윤밴드 소형(6매)",
+      "unit_price": 3500,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 79,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카 습윤밴드 중형(5매)",
+      "unit_price": 3500,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 80,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카 습윤밴드 대형(4매)",
+      "unit_price": 3500,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 81,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카 습윤밴드 스팟(69매)",
+      "unit_price": 3500,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 82,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카밴드 트러블케어(84매)",
+      "unit_price": 4200,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 83,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "마데카솔 분말 30G",
+      "unit_price": 13000,
+      "ordered_qty": 10,
+      "received_qty": 10,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 84,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "오라페인큐겔 15G",
+      "unit_price": 3000,
+      "ordered_qty": 50,
+      "received_qty": 50,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 85,
+      "order_date": "2026-07-31",
+      "vendor": "동국제약(주)",
+      "chat_name": "강남동국",
+      "product": "메모레인  60C",
+      "unit_price": 15000,
+      "ordered_qty": 12,
+      "received_qty": 12,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 86,
+      "order_date": "2026-07-31",
+      "vendor": "동국",
+      "chat_name": "강남동국",
+      "product": "다제스 30정",
+      "unit_price": 4600,
+      "ordered_qty": 10,
+      "received_qty": 10,
+      "received_date": null,
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 87,
+      "order_date": "2026-07-31",
+      "vendor": "알리코제약",
+      "chat_name": "강남동국",
+      "product": "30포 위민업 시네트롤",
+      "unit_price": 17550,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": "2026-07-31",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 88,
+      "order_date": "2026-07-31",
+      "vendor": "알리코제약",
+      "chat_name": "강남동국",
+      "product": "헤라클레스 마그포뮬러",
+      "unit_price": 10000,
+      "ordered_qty": 50,
+      "received_qty": 50,
+      "received_date": "2026-07-31",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 89,
+      "order_date": "2026-07-31",
+      "vendor": "(주)트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "앨리스랩 마그네슘 350",
+      "unit_price": 6270,
+      "ordered_qty": 58,
+      "received_qty": 58,
+      "received_date": "2026-07-31",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 90,
+      "order_date": "2026-07-31",
+      "vendor": "(주)트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "하이퍼셀리포좀글루타치온",
+      "unit_price": 19481,
+      "ordered_qty": 35,
+      "received_qty": 35,
+      "received_date": "2026-07-31",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 92,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "신신플루넥연조엑스 5포",
+      "unit_price": 2000,
+      "ordered_qty": 40,
+      "received_qty": 40,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 93,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "쿨링시트플러스 10매",
+      "unit_price": 4500,
+      "ordered_qty": 24,
+      "received_qty": 24,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 94,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "식물성 오메가3 &징코 60C*2",
+      "unit_price": 33000,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 95,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "디클로맥스 플라스타 6매",
+      "unit_price": 2000,
+      "ordered_qty": 50,
+      "received_qty": 50,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 96,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "디클로맥스겔 80g",
+      "unit_price": 5000,
+      "ordered_qty": 30,
+      "received_qty": 30,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 97,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "모스세이프 가드액 60ml",
+      "unit_price": 4100,
+      "ordered_qty": 60,
+      "received_qty": 60,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 98,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "물린디 플라스타 42매",
+      "unit_price": 2500,
+      "ordered_qty": 30,
+      "received_qty": 30,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 99,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "타세놀 500mg 10정",
+      "unit_price": 800,
+      "ordered_qty": 100,
+      "received_qty": 100,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 100,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "노스엣액 30ml",
+      "unit_price": 4450,
+      "ordered_qty": 100,
+      "received_qty": 100,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 101,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "노스엣센스액 30ml",
+      "unit_price": 4450,
+      "ordered_qty": 100,
+      "received_qty": 100,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 102,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "신신파스 (소형42매)",
+      "unit_price": 5000,
+      "ordered_qty": 60,
+      "received_qty": 60,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 103,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "신신파스 (덕용 30매)",
+      "unit_price": 8500,
+      "ordered_qty": 56,
+      "received_qty": 56,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 104,
+      "order_date": "2026-07-31",
+      "vendor": "신신제약",
+      "chat_name": "앨리스랩",
+      "product": "물린디미니액 19g",
+      "unit_price": 2450,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": "2026-08-01",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 105,
+      "order_date": "2026-07-31",
+      "vendor": "한림",
+      "chat_name": "앨리스랩",
+      "product": "한림포비돈 점안액 10ml",
+      "unit_price": 1287,
+      "ordered_qty": 50,
+      "received_qty": 50,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 106,
+      "order_date": "2026-07-31",
+      "vendor": "한림",
+      "chat_name": "앨리스랩",
+      "product": "맥스클리어 점안액(0.5ml)",
+      "unit_price": 2970,
+      "ordered_qty": 20,
+      "received_qty": 20,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 107,
+      "order_date": "2026-07-31",
+      "vendor": "동국",
+      "chat_name": "앨리스랩",
+      "product": "테카플러스포뮬러 컴포트 선크림 50ml",
+      "unit_price": 10800,
+      "ordered_qty": 10,
+      "received_qty": 10,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 108,
+      "order_date": "2026-07-31",
+      "vendor": "동국",
+      "chat_name": "앨리스랩",
+      "product": "테카플러스 포뮬러 페이셜 리페어 크림 50ml",
+      "unit_price": 15000,
+      "ordered_qty": 10,
+      "received_qty": 10,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 109,
+      "order_date": "2026-07-31",
+      "vendor": "동국",
+      "chat_name": "앨리스랩",
+      "product": "테카플러스 포뮬러 핸드우레아 크림 50ml",
+      "unit_price": 9000,
+      "ordered_qty": 10,
+      "received_qty": 10,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 110,
+      "order_date": "2026-07-31",
+      "vendor": "동국",
+      "chat_name": "앨리스랩",
+      "product": "테카플러스 포뮬러 피디알엔 농축 앰플 30ml",
+      "unit_price": 25000,
+      "ordered_qty": 12,
+      "received_qty": 12,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 111,
+      "order_date": "2026-07-31",
+      "vendor": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "칼마디&초임계 비타민 K2",
+      "unit_price": 12562,
+      "ordered_qty": 22,
+      "received_qty": 22,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 112,
+      "order_date": "2026-07-31",
+      "vendor": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "비타민D 2000IU 미니",
+      "unit_price": 7837,
+      "ordered_qty": 58,
+      "received_qty": 58,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 113,
+      "order_date": "2026-07-31",
+      "vendor": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "비타민D 5000IU 미니",
+      "unit_price": 9404,
+      "ordered_qty": 58,
+      "received_qty": 58,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 114,
+      "order_date": "2026-07-31",
+      "vendor": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "하이퍼셀 코엔자임Q10 맥스 (2개)",
+      "unit_price": 16529,
+      "ordered_qty": 22,
+      "received_qty": 22,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 115,
+      "order_date": "2026-07-31",
+      "vendor": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "루테인지아잔틴 아스타잔틴 레티놀A",
+      "unit_price": 9917,
+      "ordered_qty": 22,
+      "received_qty": 22,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    },
+    {
+      "source_row": 116,
+      "order_date": "2026-07-31",
+      "vendor": "(주) 트래디스바이오",
+      "chat_name": "앨리스랩",
+      "product": "하이퍼셀 식물성 멜라토닌 함유 멜라맥스",
+      "unit_price": 11364,
+      "ordered_qty": 58,
+      "received_qty": 58,
+      "received_date": "2026-08-03",
+      "legacy_received_payment_required": false,
+      "memo": "기존 엑셀에서 가져온 기록"
+    }
+  ],
+  "imported_orders": [
+    {
+      "source_id": "KAKAO-RIPO-20260713-01",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-13",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "바이탈크림",
+      "unit_price": 19500,
+      "ordered_qty": 90,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "8월 카톡방에 공유된 2026.07 거래원장 기준."
+    },
+    {
+      "source_id": "KAKAO-RIPO-20260713-02",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-13",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "맨올인원팩",
+      "unit_price": 19746,
+      "ordered_qty": 20,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "카톡 원문 상품명: 올인원 맨즈팩(15개입)."
+    },
+    {
+      "source_id": "KAKAO-RIPO-20260713-03",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-13",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "우먼올인원팩",
+      "unit_price": 19746,
+      "ordered_qty": 20,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "카톡 원문 상품명: 올인원 우먼팩(15개입)."
+    },
+    {
+      "source_id": "KAKAO-RIPO-20260713-04",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-13",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "맨즈플러스",
+      "unit_price": 19746,
+      "ordered_qty": 30,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "카톡 원문 상품명: 올인원 맨즈플러스."
+    },
+    {
+      "source_id": "KAKAO-RIPO-20260715-01",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-15",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "바이탈크림",
+      "unit_price": 19500,
+      "ordered_qty": 30,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "8월 카톡방에 공유된 2026.07 거래원장 기준."
+    },
+    {
+      "source_id": "KAKAO-RIPO-20260723-01",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-23",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "글로우핏세트",
+      "unit_price": 39246,
+      "ordered_qty": 60,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "카톡 원문 상품명: 글로우핏(15/10) 크림 75ml + 이너뷰티 3종 set."
+    },
+    {
+      "source_id": "KAKAO-RIPO-20260723-02",
+      "source_label": "직거래 카톡방 8월 · 2026.07 거래원장",
+      "order_date": "2026-07-23",
+      "vendor": "리포데이",
+      "chat_name": "리포데이x옵티마웰니스",
+      "product": "글로우핏",
+      "unit_price": 19746,
+      "ordered_qty": 40,
+      "received_qty": 40,
+      "received_date": "2026-07-24",
+      "payment_required": false,
+      "memo": "카톡 원문: 올인원 글로우핏(15개입). 포스 입고 관리 2026-07-24 40개 기록과 연결."
+    },
+    {
+      "source_id": "KAKAO-YUM-20260806-CELIMAX",
+      "source_label": "직거래 카톡방 8월",
+      "order_date": "2026-08-06",
+      "vendor": "윰컴퍼니",
+      "chat_name": "종각 웰리스뮤지엄 윰컴퍼니",
+      "product": "셀리맥스 더 비타 에이 레티날 샷 타이트닝 부스터 15ml",
+      "unit_price": 12300,
+      "ordered_qty": 60,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "2026-08-06 카톡에 셀리맥스 30개 + 30개 기록. 2026-08-09 업데이트에서 나머지 30개 출고 및 거래명세서 전달. 명세서 표에는 공급가 340,909원 + 부가세 34,091원(합계 375,000원)과 단가 12,300원이 함께 적혀 있어 입고별 실제 명세서 금액 확인 필요."
+    },
+    {
+      "source_id": "KAKAO-YUM-20260806-MASK",
+      "source_label": "직거래 카톡방 8월",
+      "order_date": "2026-08-06",
+      "vendor": "윰컴퍼니",
+      "chat_name": "종각 웰리스뮤지엄 윰컴퍼니",
+      "product": "리쥬란 겔 마스크",
+      "unit_price": 0,
+      "ordered_qty": 60,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "2026-08-06 카톡 기록. 수량 60개, 단가 미기재."
+    },
+    {
+      "source_id": "KAKAO-RJPD-20260806-01",
+      "source_label": "직거래 카톡방 8월",
+      "order_date": "2026-08-06",
+      "vendor": "리쥬피디",
+      "chat_name": "리쥬피디",
+      "product": "리쥬피디 30g",
+      "unit_price": 0,
+      "ordered_qty": 50,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "2026-08-06 카톡 기록. 리쥬피디 30g 50개 + 멜라나이트 50개 합계 2,150,000원으로 기록되어 있으나 제품별 단가는 미기재."
+    },
+    {
+      "source_id": "KAKAO-RJPD-20260806-02",
+      "source_label": "직거래 카톡방 8월",
+      "order_date": "2026-08-06",
+      "vendor": "리쥬피디",
+      "chat_name": "리쥬피디",
+      "product": "멜라나이트",
+      "unit_price": 0,
+      "ordered_qty": 50,
+      "received_qty": 0,
+      "received_date": null,
+      "payment_required": false,
+      "memo": "2026-08-06 카톡 기록. 리쥬피디 30g 50개 + 멜라나이트 50개 합계 2,150,000원으로 기록되어 있으나 제품별 단가는 미기재."
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+from __future__ import annotations
+
+import json
+import uuid
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Iterable, Optional
+
+from sqlalchemy import and_, case, func, or_, select
+from sqlalchemy.engine import Engine
+
+from database import order_items, orders, payments, products, receipts, vendors
+
+
+def _clean(s: Optional[str]) -> str:
+    return (s or "").strip()
+
+
+def _rowdict(row) -> dict:
+    return dict(row._mapping)
+
+
+def _serialize(value):
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()
+    if isinstance(value, Decimal):
+        return float(value)
+    return value
+
+
+def list_vendors(engine: Engine, active_only: bool = True) -> list[dict]:
+    stmt = select(vendors).order_by(vendors.c.name.asc())
+    if active_only:
+        stmt = stmt.where(vendors.c.is_active.is_(True))
+    with engine.connect() as conn:
+        return [_rowdict(r) for r in conn.execute(stmt)]
+
+
+def list_products(engine: Engine, vendor_id: Optional[int] = None, active_only: bool = True) -> list[dict]:
+    stmt = (
+        select(products.c.id, products.c.vendor_id, products.c.name, products.c.default_unit_price,
+               products.c.is_active, vendors.c.name.label("vendor_name"))
+        .select_from(products.join(vendors, products.c.vendor_id == vendors.c.id))
+        .order_by(vendors.c.name.asc(), products.c.name.asc())
+    )
+    if vendor_id is not None:
+        stmt = stmt.where(products.c.vendor_id == int(vendor_id))
+    if active_only:
+        stmt = stmt.where(products.c.is_active.is_(True))
+    with engine.connect() as conn:
+        return [_rowdict(r) for r in conn.execute(stmt)]
+
+
+def add_vendor(engine: Engine, name: str, chat_name: str = "", payment_memo: str = "", bank_name: str = "", account_number: str = "", account_holder: str = "") -> int:
+    name = _clean(name)
+    if not name:
+        raise ValueError("거래처명을 입력해 주세요.")
+    with engine.begin() as conn:
+        existing = conn.execute(select(vendors.c.id).where(func.lower(vendors.c.name) == name.lower())).scalar_one_or_none()
+        if existing:
+            raise ValueError("이미 등록된 거래처입니다.")
+        result = conn.execute(vendors.insert().values(
+            name=name, chat_name=_clean(chat_name) or None, payment_memo=_clean(payment_memo) or None,
+            bank_name=_clean(bank_name) or None, account_number=_clean(account_number) or None,
+            account_holder=_clean(account_holder) or None, is_active=True, created_at=datetime.now(),
+        ))
+        return int(result.inserted_primary_key[0])
+
+
+def update_vendor(engine: Engine, vendor_id: int, chat_name: str = "", payment_memo: str = "", bank_name: str = "", account_number: str = "", account_holder: str = "", is_active: bool = True) -> None:
+    with engine.begin() as conn:
+        result = conn.execute(vendors.update().where(vendors.c.id == int(vendor_id)).values(
+            chat_name=_clean(chat_name) or None, payment_memo=_clean(payment_memo) or None,
+            bank_name=_clean(bank_name) or None, account_number=_clean(account_number) or None,
+            account_holder=_clean(account_holder) or None, is_active=bool(is_active),
+        ))
+        if result.rowcount != 1:
+            raise ValueError("거래처를 찾을 수 없습니다.")
+
+
+def add_product(engine: Engine, vendor_id: int, name: str, default_unit_price: int = 0) -> int:
+    name = _clean(name)
+    if not name:
+        raise ValueError("상품명을 입력해 주세요.")
+    if int(default_unit_price) < 0:
+        raise ValueError("단가는 0원 이상이어야 합니다.")
+    with engine.begin() as conn:
+        if not conn.execute(select(vendors.c.id).where(vendors.c.id == int(vendor_id))).scalar_one_or_none():
+            raise ValueError("거래처를 찾을 수 없습니다.")
+        existing = conn.execute(select(products.c.id).where(and_(
+            products.c.vendor_id == int(vendor_id), func.lower(products.c.name) == name.lower()
+        ))).scalar_one_or_none()
+        if existing:
+            raise ValueError("해당 거래처에 이미 등록된 상품입니다.")
+        result = conn.execute(products.insert().values(
+            vendor_id=int(vendor_id), name=name, default_unit_price=int(default_unit_price) or None,
+            is_active=True, created_at=datetime.now(),
+        ))
+        return int(result.inserted_primary_key[0])
+
+
+def update_product(engine: Engine, product_id: int, default_unit_price: int, is_active: bool = True) -> None:
+    if int(default_unit_price) < 0:
+        raise ValueError("단가는 0원 이상이어야 합니다.")
+    with engine.begin() as conn:
+        result = conn.execute(products.update().where(products.c.id == int(product_id)).values(
+            default_unit_price=int(default_unit_price) or None, is_active=bool(is_active)
+        ))
+        if result.rowcount != 1:
+            raise ValueError("상품을 찾을 수 없습니다.")
+
+
+def create_order(engine: Engine, order_date: date, vendor_id: int, lines: Iterable[dict], created_by: str = "", chat_name: str = "", memo: str = "", source_label: str = "앱 직접등록") -> str:
+    line_list = list(lines)
+    if not line_list:
+        raise ValueError("주문할 상품을 한 개 이상 추가해 주세요.")
+    for line in line_list:
+        if int(line.get("ordered_qty", 0)) <= 0:
+            raise ValueError("주문수량은 1개 이상이어야 합니다.")
+        if int(line.get("unit_price", 0)) < 0:
+            raise ValueError("단가는 0원 이상이어야 합니다.")
+        if not _clean(line.get("product_name")):
+            raise ValueError("상품명이 비어 있습니다.")
+    order_no = f"ORD-{order_date.strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
+    with engine.begin() as conn:
+        vendor_row = conn.execute(select(vendors).where(vendors.c.id == int(vendor_id))).first()
+        if not vendor_row:
+            raise ValueError("거래처를 찾을 수 없습니다.")
+        vendor_data = _rowdict(vendor_row)
+        result = conn.execute(orders.insert().values(
+            order_no=order_no, vendor_id=int(vendor_id), order_date=order_date,
+            chat_name=_clean(chat_name) or vendor_data.get("chat_name"), memo=_clean(memo) or None,
+            source_label=_clean(source_label) or "앱 직접등록", created_by=_clean(created_by) or None,
+            is_cancelled=False, legacy_import=False, created_at=datetime.now(),
+        ))
+        order_id = int(result.inserted_primary_key[0])
+        for line in line_list:
+            conn.execute(order_items.insert().values(
+                order_id=order_id, product_id=line.get("product_id") or None,
+                product_name=_clean(line["product_name"]), unit_price=int(line.get("unit_price", 0)),
+                ordered_qty=int(line["ordered_qty"]), created_at=datetime.now(),
+            ))
+    return order_no
+
+
+def record_receipt(engine: Engine, order_item_id: int, received_date: date, received_qty: int, checked_by: str = "", memo: str = "", payment_required: bool = True, delivery_photo_url: str = "", statement_url: str = "", payable_amount_override: Optional[int] = None) -> int:
+    if int(received_qty) <= 0:
+        raise ValueError("입고수량은 1개 이상이어야 합니다.")
+    if payable_amount_override is not None and int(payable_amount_override) < 0:
+        raise ValueError("명세서 기준 입금액은 0원 이상이어야 합니다.")
+    with engine.begin() as conn:
+        row = conn.execute(
+            select(order_items.c.id, order_items.c.unit_price)
+            .select_from(order_items.join(orders, order_items.c.order_id == orders.c.id))
+            .where(and_(order_items.c.id == int(order_item_id), orders.c.is_cancelled.is_(False)))
+        ).first()
+        if not row:
+            raise ValueError("주문 상품을 찾을 수 없습니다.")
+        unit_price = int(row._mapping["unit_price"] or 0)
+        override = int(payable_amount_override) if payable_amount_override not in (None, 0) else None
+        if payment_required and unit_price <= 0 and override is None:
+            raise ValueError("단가가 0원입니다. 상품 단가를 등록하거나 '명세서 기준 입금액'을 입력해 주세요.")
+        result = conn.execute(receipts.insert().values(
+            order_item_id=int(order_item_id), received_date=received_date, received_qty=int(received_qty),
+            checked_by=_clean(checked_by) or None, memo=_clean(memo) or None,
+            delivery_photo_url=_clean(delivery_photo_url) or None, statement_url=_clean(statement_url) or None,
+            payable_amount_override=override, payment_required=bool(payment_required), created_at=datetime.now(),
+        ))
+        return int(result.inserted_primary_key[0])
+
+
+def _receipt_payment_state(conn, receipt_id: int) -> tuple[int, int]:
+    row = conn.execute(
+        select(receipts.c.received_qty, receipts.c.payment_required, receipts.c.payable_amount_override,
+               order_items.c.unit_price, func.coalesce(func.sum(payments.c.amount), 0).label("paid"))
+        .select_from(receipts.join(order_items, receipts.c.order_item_id == order_items.c.id).outerjoin(payments, payments.c.receipt_id == receipts.c.id))
+        .where(receipts.c.id == int(receipt_id))
+        .group_by(receipts.c.id, receipts.c.received_qty, receipts.c.payment_required,
+                  receipts.c.payable_amount_override, order_items.c.unit_price)
+    ).first()
+    if not row:
+        raise ValueError("입고 기록을 찾을 수 없습니다.")
+    m = row._mapping
+    auto_due = int(m["received_qty"] or 0) * int(m["unit_price"] or 0)
+    due = int(m["payable_amount_override"]) if m["payable_amount_override"] is not None else auto_due
+    if not m["payment_required"]:
+        due = 0
+    return due, int(m["paid"] or 0)
+
+
+def record_payment(engine: Engine, receipt_id: int, payment_date: date, amount: int, paid_by: str = "", memo: str = "") -> int:
+    if int(amount) <= 0:
+        raise ValueError("입금액은 1원 이상이어야 합니다.")
+    with engine.begin() as conn:
+        due, paid = _receipt_payment_state(conn, int(receipt_id))
+        remaining = due - paid
+        if due <= 0:
+            raise ValueError("입금대상으로 생성된 입고 기록이 아닙니다.")
+        if int(amount) > remaining:
+            raise ValueError(f"남은 입금액({remaining:,}원)보다 많이 입력했습니다.")
+        account_row = conn.execute(
+            select(vendors.c.bank_name, vendors.c.account_number, vendors.c.account_holder)
+            .select_from(receipts.join(order_items, receipts.c.order_item_id == order_items.c.id)
+                         .join(orders, order_items.c.order_id == orders.c.id)
+                         .join(vendors, orders.c.vendor_id == vendors.c.id))
+            .where(receipts.c.id == int(receipt_id))
+        ).first()
+        account = _rowdict(account_row) if account_row else {}
+        result = conn.execute(payments.insert().values(
+            receipt_id=int(receipt_id), payment_date=payment_date, amount=int(amount),
+            paid_by=_clean(paid_by) or None, bank_name=account.get("bank_name"),
+            account_number=account.get("account_number"), account_holder=account.get("account_holder"),
+            memo=_clean(memo) or None, created_at=datetime.now(),
+        ))
+        return int(result.inserted_primary_key[0])
+
+
+def _summary_rows(engine: Engine) -> list[dict]:
+    due_expr = case(
+        (receipts.c.payment_required.is_(True), func.coalesce(receipts.c.payable_amount_override, receipts.c.received_qty * order_items.c.unit_price)),
+        else_=0,
+    )
+    receipt_agg = (
+        select(receipts.c.order_item_id.label("item_id"),
+               func.coalesce(func.sum(receipts.c.received_qty), 0).label("received_qty"),
+               func.max(receipts.c.received_date).label("last_received_date"),
+               func.coalesce(func.sum(due_expr), 0).label("payable_amount"))
+        .select_from(receipts.join(order_items, receipts.c.order_item_id == order_items.c.id))
+        .group_by(receipts.c.order_item_id).subquery()
+    )
+    payment_agg = (
+        select(receipts.c.order_item_id.label("item_id"), func.coalesce(func.sum(payments.c.amount), 0).label("paid_amount"))
+        .select_from(receipts.join(payments, payments.c.receipt_id == receipts.c.id))
+        .group_by(receipts.c.order_item_id).subquery()
+    )
+    stmt = (
+        select(order_items.c.id.label("item_id"), orders.c.id.label("order_id"), orders.c.order_no,
+               orders.c.order_date, orders.c.chat_name, orders.c.memo.label("order_memo"), orders.c.source_label,
+               orders.c.created_by, orders.c.legacy_import, vendors.c.id.label("vendor_id"),
+               vendors.c.name.label("vendor_name"), order_items.c.product_id, order_items.c.product_name,
+               order_items.c.unit_price, order_items.c.ordered_qty,
+               func.coalesce(receipt_agg.c.received_qty, 0).label("received_qty"),
+               receipt_agg.c.last_received_date, func.coalesce(receipt_agg.c.payable_amount, 0).label("payable_amount"),
+               func.coalesce(payment_agg.c.paid_amount, 0).label("paid_amount"))
+        .select_from(order_items.join(orders, order_items.c.order_id == orders.c.id)
+                     .join(vendors, orders.c.vendor_id == vendors.c.id)
+                     .outerjoin(receipt_agg, receipt_agg.c.item_id == order_items.c.id)
+                     .outerjoin(payment_agg, payment_agg.c.item_id == order_items.c.id))
+        .where(orders.c.is_cancelled.is_(False))
+        .order_by(orders.c.order_date.asc(), orders.c.id.asc(), order_items.c.id.asc())
+    )
+    with engine.connect() as conn:
+        rows = [_rowdict(r) for r in conn.execute(stmt)]
+    today = date.today()
+    for row in rows:
+        ordered = int(row["ordered_qty"] or 0)
+        received = int(row["received_qty"] or 0)
+        row["remaining_qty"] = ordered - received
+        row["order_total"] = ordered * int(row["unit_price"] or 0)
+        row["payment_remaining"] = max(int(row["payable_amount"] or 0) - int(row["paid_amount"] or 0), 0)
+        if received == 0: row["receipt_status"] = "미입고"
+        elif received < ordered: row["receipt_status"] = "부분입고"
+        elif received == ordered: row["receipt_status"] = "입고완료"
+        else: row["receipt_status"] = "초과입고"
+        if int(row["payable_amount"] or 0) == 0:
+            row["payment_status"] = "대상없음" if row.get("legacy_import") else "입고전"
+        elif row["payment_remaining"] > 0: row["payment_status"] = "입금대기"
+        else: row["payment_status"] = "입금완료"
+        row["days_since_order"] = (today - row["order_date"]).days if row.get("order_date") else None
+    return rows
+
+
+def list_order_items(engine: Engine, search: str = "", statuses: Optional[Iterable[str]] = None) -> list[dict]:
+    rows = _summary_rows(engine)
+    q = _clean(search).lower()
+    status_set = set(statuses or [])
+    if q:
+        rows = [r for r in rows if any(q in str(r.get(k) or "").lower() for k in
+                ("vendor_name", "product_name", "order_no", "order_date", "chat_name", "source_label", "order_memo"))]
+    if status_set:
+        rows = [r for r in rows if r["receipt_status"] in status_set]
+    return rows
+
+
+def list_pending_payment_receipts(engine: Engine, search: str = "") -> list[dict]:
+    pay_agg = select(payments.c.receipt_id, func.coalesce(func.sum(payments.c.amount), 0).label("paid_amount")).group_by(payments.c.receipt_id).subquery()
+    stmt = (
+        select(receipts.c.id.label("receipt_id"), receipts.c.received_date, receipts.c.received_qty,
+               receipts.c.checked_by, receipts.c.memo.label("receipt_memo"), receipts.c.delivery_photo_url,
+               receipts.c.statement_url, receipts.c.payable_amount_override,
+               order_items.c.id.label("item_id"), order_items.c.product_name, order_items.c.unit_price,
+               orders.c.order_no, orders.c.order_date, orders.c.chat_name, orders.c.source_label,
+               vendors.c.name.label("vendor_name"), vendors.c.bank_name, vendors.c.account_number,
+               vendors.c.account_holder, vendors.c.payment_memo,
+               func.coalesce(pay_agg.c.paid_amount, 0).label("paid_amount"))
+        .select_from(receipts.join(order_items, receipts.c.order_item_id == order_items.c.id)
+                     .join(orders, order_items.c.order_id == orders.c.id)
+                     .join(vendors, orders.c.vendor_id == vendors.c.id)
+                     .outerjoin(pay_agg, pay_agg.c.receipt_id == receipts.c.id))
+        .where(and_(receipts.c.payment_required.is_(True), orders.c.is_cancelled.is_(False)))
+        .order_by(receipts.c.received_date.asc(), receipts.c.id.asc())
+    )
+    with engine.connect() as conn:
+        rows = [_rowdict(r) for r in conn.execute(stmt)]
+    q = _clean(search).lower()
+    output = []
+    for row in rows:
+        auto_due = int(row["received_qty"] or 0) * int(row["unit_price"] or 0)
+        row["auto_due_amount"] = auto_due
+        row["due_amount"] = int(row["payable_amount_override"]) if row.get("payable_amount_override") is not None else auto_due
+        row["remaining_amount"] = row["due_amount"] - int(row["paid_amount"] or 0)
+        if row["remaining_amount"] <= 0:
+            continue
+        if q and not any(q in str(row.get(k) or "").lower() for k in
+                         ("vendor_name", "product_name", "order_no", "received_date", "order_date", "chat_name", "source_label")):
+            continue
+        output.append(row)
+    return output
+
+
+def list_receipt_history(engine: Engine, order_item_id: Optional[int] = None, search: str = "") -> list[dict]:
+    stmt = (
+        select(receipts.c.id.label("receipt_id"), receipts.c.order_item_id.label("item_id"), receipts.c.received_date,
+               receipts.c.received_qty, receipts.c.checked_by, receipts.c.memo, receipts.c.payment_required,
+               receipts.c.delivery_photo_url, receipts.c.statement_url, receipts.c.payable_amount_override,
+               order_items.c.product_name, order_items.c.unit_price, orders.c.order_no, orders.c.source_label,
+               vendors.c.name.label("vendor_name"))
+        .select_from(receipts.join(order_items, receipts.c.order_item_id == order_items.c.id)
+                     .join(orders, order_items.c.order_id == orders.c.id)
+                     .join(vendors, orders.c.vendor_id == vendors.c.id))
+        .order_by(receipts.c.received_date.desc(), receipts.c.id.desc())
+    )
+    if order_item_id is not None:
+        stmt = stmt.where(receipts.c.order_item_id == int(order_item_id))
+    with engine.connect() as conn:
+        rows = [_rowdict(r) for r in conn.execute(stmt)]
+    q = _clean(search).lower()
+    if q:
+        rows = [r for r in rows if any(q in str(r.get(k) or "").lower() for k in
+                                      ("vendor_name", "product_name", "order_no", "received_date", "source_label"))]
+    for r in rows:
+        auto = int(r["received_qty"] or 0) * int(r["unit_price"] or 0)
+        r["auto_receipt_amount"] = auto
+        r["receipt_amount"] = int(r["payable_amount_override"]) if r.get("payable_amount_override") is not None else auto
+    return rows
+
+
+def list_payment_history(engine: Engine, search: str = "") -> list[dict]:
+    stmt = (
+        select(payments.c.id.label("payment_id"), payments.c.payment_date, payments.c.amount, payments.c.paid_by,
+               payments.c.bank_name, payments.c.account_number, payments.c.account_holder, payments.c.memo,
+               receipts.c.id.label("receipt_id"), receipts.c.received_date, receipts.c.received_qty,
+               order_items.c.product_name, orders.c.order_no, orders.c.source_label, vendors.c.name.label("vendor_name"))
+        .select_from(payments.join(receipts, payments.c.receipt_id == receipts.c.id)
+                     .join(order_items, receipts.c.order_item_id == order_items.c.id)
+                     .join(orders, order_items.c.order_id == orders.c.id)
+                     .join(vendors, orders.c.vendor_id == vendors.c.id))
+        .order_by(payments.c.payment_date.desc(), payments.c.id.desc())
+    )
+    with engine.connect() as conn:
+        rows = [_rowdict(r) for r in conn.execute(stmt)]
+    q = _clean(search).lower()
+    if q:
+        rows = [r for r in rows if any(q in str(r.get(k) or "").lower() for k in
+                                      ("vendor_name", "product_name", "order_no", "payment_date", "paid_by", "source_label"))]
+    return rows
+
+
+def dashboard_counts(engine: Engine, search: str = "") -> dict:
+    rows = list_order_items(engine, search=search)
+    pending = list_pending_payment_receipts(engine, search=search)
+    return {
+        "open_items": sum(1 for r in rows if r["receipt_status"] in {"미입고", "부분입고"}),
+        "partial_items": sum(1 for r in rows if r["receipt_status"] == "부분입고"),
+        "over_items": sum(1 for r in rows if r["receipt_status"] == "초과입고"),
+        "payment_count": len(pending),
+        "payment_amount": sum(int(r["remaining_amount"]) for r in pending),
+    }
+
+
+def fully_completed_items(engine: Engine, search: str = "") -> list[dict]:
+    return [r for r in list_order_items(engine, search=search)
+            if r["receipt_status"] == "입고완료" and r["payment_remaining"] == 0]
+
+
+def backup_payload(engine: Engine) -> dict:
+    payload = {"exported_at": datetime.now().isoformat() + "Z"}
+    with engine.connect() as conn:
+        for table in (vendors, products, orders, order_items, receipts, payments):
+            payload[table.name] = [{k: _serialize(v) for k, v in _rowdict(row).items()}
+                                   for row in conn.execute(select(table).order_by(table.c.id.asc()))]
+    return payload
+
+
+def backup_json(engine: Engine) -> bytes:
+    return json.dumps(backup_payload(engine), ensure_ascii=False, indent=2).encode("utf-8")

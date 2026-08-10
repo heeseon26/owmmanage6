@@ -1,0 +1,6 @@
+# OPTIMA Wellness Museum - 직거래 주문관리
+
+GitHub 저장소 최상위에 `app.py`, `database.py`, `services.py`, `requirements.txt`가 바로 보여야 합니다.
+
+Streamlit Cloud의 Main file path는 `app.py`로 설정하세요.
+실제 `.streamlit/secrets.toml`은 GitHub에 올리지 마세요.
